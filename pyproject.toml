@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arena-distill"
+version = "0.1.0"
+description = "Fold-wise knowledge distillation and LoRA weight averaging for pairwise human-preference prediction"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["numpy", "pandas", "scikit-learn", "torch", "transformers>=4.44", "peft>=0.12"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+quant = ["bitsandbytes"]
+
+[project.scripts]
+arena-distill = "arena_distill.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
