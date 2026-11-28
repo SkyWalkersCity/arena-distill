@@ -1,0 +1,19 @@
+{
+  "plain": {
+    "log_loss": 1.0391842477763888,
+    "accuracy": 0.4838709677419355,
+    "n": 899
+  },
+  "swap_tta": {
+    "log_loss": 1.0407665323222044,
+    "accuracy": 0.4860956618464961,
+    "n": 899
+  },
+  "swap_tta_calibrated": {
+    "log_loss": 1.0268011363615868,
+    "accuracy": 0.4838709677419355,
+    "n": 899
+  },
+  "temperature": 0.552428428998718,
+  "note": "temperature is fit on the same rows it is scored on; treat the calibrated number as optimistic"
+}

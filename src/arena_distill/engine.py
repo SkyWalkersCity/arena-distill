@@ -34,6 +34,7 @@ def predict_logits(model, dataset: PreferenceDataset, pad_id: int, batch_size: i
                    device: Optional[torch.device] = None) -> np.ndarray:
     """Logits in dataset order. Batches are length-sorted so padding waste stays small."""
     device = device or pick_device()
+    model.to(device)
     model.eval()
     order = np.argsort(dataset.lengths())
     out = np.zeros((len(dataset), 3), dtype=np.float32)

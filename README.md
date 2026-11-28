@@ -58,20 +58,43 @@ Input CSV format: `id, prompt, response_a, response_b, winner_model_a, winner_mo
 
 ## Measured results
 
-Reference models on the prompt-grouped holdout (n = 5,703 of 57,477 rows, seed 42, 10% of prompts):
+All numbers below are real, from a scaled-down run on a free Kaggle T4 (raw files in `results/kaggle_t4/`):
+9,000 rows sampled from the 55k set, 3 prompt-grouped folds, 10% of prompts held out, max length 512 tokens,
+fp16, seed 42. Teacher = Qwen2.5-1.5B-Instruct, student = Qwen2.5-0.5B-Instruct, one epoch per fold.
+
+**Final holdout** (merged student, 899 rows from prompts no model trained on):
 
 | Model | Log loss | Accuracy |
 |---|---|---|
-| Class prior | 1.0971 | 0.348 |
-| Length / style logistic regression | 1.0529 | 0.439 |
-| Distilled + averaged LLM student | **not yet run** | |
+| Class prior | 1.0979 | 0.343 |
+| Length / style logistic regression | 1.0576 | 0.442 |
+| Merged distilled student (no TTA) | **1.0392** | 0.484 |
+| Merged distilled student + swap-TTA | 1.0408 | 0.486 |
+| + temperature (T = 0.55, fit on these same rows, optimistic) | 1.0268 | 0.484 |
 
-The teacher/student fine-tuning needs a GPU and has not been executed; no fine-tuned number is claimed here. The code path itself is verified by the test suite on a tiny randomly initialised model, which checks mechanics (shapes, leakage guards, averaging arithmetic, TTA symmetry), not accuracy.
+The baselines were scored on 893 rows of the same split, the student on 899, so the comparison is close but not row-for-row identical.
+
+**Per-fold out-of-fold results** (swap-TTA, each model on its own held-out fold, about 2,700 rows):
+
+| Fold | Teacher 1.5B | Student 0.5B (distilled) |
+|---|---|---|
+| 0 | 1.0643 | 1.0379 |
+| 1 | 1.0440 | 1.0448 |
+| 2 | 1.0414 | 1.0434 |
+| mean | 1.0499 | 1.0420 |
+
+What this does and does not show: the distilled, averaged student beats both baselines by a small margin
+(about 0.02 log loss over the logistic regression) and averaged slightly better than its own teacher,
+but the folds differ by a few hundredths and the holdout has only 899 rows, so the gaps are within noise
+of each other. Swap-TTA did not help on the holdout (1.0408 vs 1.0392). This is a small-scale run, not a
+competition-grade result, and no leaderboard claim is made.
 
 ## Known limitations
 
 - Averaging LoRA A and B matrices separately is only an approximation to averaging the weight updates; it relies on the shared initialisation seed and may underperform a plain ensemble of predictions. Both are cheap to compare on the holdout.
 - The temperature fit in `predict` is scored on the rows it is fit on, so that number is optimistic. Fit it on out-of-fold logits for an unbiased estimate.
+- The reported run is small (9,000 rows, 512 tokens, 1.5B teacher). Larger teachers, more data and longer context are untested here.
+- The merged-adapter result was not compared against a plain ensemble of the three student predictions.
 - 4-bit presets require `bitsandbytes` and a CUDA GPU.
 
 ## Notes

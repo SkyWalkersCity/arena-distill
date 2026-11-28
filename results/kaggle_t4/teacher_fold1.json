@@ -1,0 +1,121 @@
+{
+  "plain": {
+    "log_loss": 1.0554917558534669,
+    "accuracy": 0.45163690476190477,
+    "n": 2688
+  },
+  "swap_tta": {
+    "log_loss": 1.0440372971437997,
+    "accuracy": 0.46577380952380953,
+    "n": 2688
+  },
+  "best_val_log_loss": 1.0554917558534669,
+  "history": [
+    {
+      "step": 20,
+      "train_loss": 1.1281186442822217,
+      "elapsed_s": 139.6
+    },
+    {
+      "step": 40,
+      "train_loss": 1.105079274624586,
+      "elapsed_s": 277.7
+    },
+    {
+      "step": 60,
+      "train_loss": 1.1692737489938736,
+      "elapsed_s": 421.6
+    },
+    {
+      "step": 80,
+      "train_loss": 1.1188876770436764,
+      "elapsed_s": 563.7
+    },
+    {
+      "step": 100,
+      "train_loss": 1.0732234578579665,
+      "elapsed_s": 709.1
+    },
+    {
+      "step": 120,
+      "train_loss": 1.1022411780431867,
+      "elapsed_s": 850.2
+    },
+    {
+      "step": 140,
+      "train_loss": 1.116073913127184,
+      "elapsed_s": 993.1
+    },
+    {
+      "step": 160,
+      "train_loss": 1.092034524306655,
+      "elapsed_s": 1134.2
+    },
+    {
+      "step": 180,
+      "train_loss": 1.0771521087735891,
+      "elapsed_s": 1278.4
+    },
+    {
+      "step": 200,
+      "train_loss": 1.1021466422826052,
+      "elapsed_s": 1421.2
+    },
+    {
+      "step": 220,
+      "train_loss": 1.0792992729693651,
+      "elapsed_s": 1564.3
+    },
+    {
+      "step": 240,
+      "train_loss": 1.076449178159237,
+      "elapsed_s": 1706.9
+    },
+    {
+      "step": 260,
+      "train_loss": 1.0398557372391224,
+      "elapsed_s": 1852.1
+    },
+    {
+      "step": 280,
+      "train_loss": 1.048702733963728,
+      "elapsed_s": 1993.1
+    },
+    {
+      "step": 300,
+      "train_loss": 1.06217718757689,
+      "elapsed_s": 2136.3
+    },
+    {
+      "step": 320,
+      "train_loss": 1.040475584194064,
+      "elapsed_s": 2278.8
+    },
+    {
+      "step": 338,
+      "train_loss": 1.0493863419526153,
+      "elapsed_s": 2407.3
+    },
+    {
+      "step": 338,
+      "val_log_loss": 1.0554917558534669
+    }
+  ],
+  "parameters": {
+    "trainable": 18469376,
+    "total": 1562188288
+  },
+  "config": {
+    "lr": 0.0001,
+    "batch_size": 2,
+    "grad_accum": 8,
+    "lora_r": 16,
+    "max_len": 512,
+    "preset": "qwen1.5b",
+    "fold": 1,
+    "distilled": false,
+    "alpha": null,
+    "temperature": null,
+    "n_train": 5419
+  }
+}
