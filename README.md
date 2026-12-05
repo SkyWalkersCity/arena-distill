@@ -99,4 +99,4 @@ competition-grade result, and no leaderboard claim is made.
 
 ## Notes
 
-Parts of this code were written with AI assistance (Claude) and reviewed and run by the author. The fine-tuned result above is from a scaled-down Kaggle T4 run and makes no leaderboard claim.
+The fine-tuned result above is from a scaled-down Kaggle T4 run and makes no leaderboard claim.
